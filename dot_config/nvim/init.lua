@@ -43,6 +43,7 @@ local cmd_aliases = {
     nof  = 'Telescope oldfiles<CR>',
     cdp  = 'cd %:p:h',
     remove = 'Remove',
+    google = 'Google',
 }
 
 local search_aliases = {
