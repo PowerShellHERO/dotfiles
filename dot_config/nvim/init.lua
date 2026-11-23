@@ -33,13 +33,14 @@ require('user.cabbr_expansion')
 -- abbreviations {{{
 
 local cmd_aliases = {
+    s=[[s///g<Left><Left><Left>]],
     meta = 'Meta',
     memo = 'Memo',
     ask  = 'Ask',
     add  = '!chezmoi add %',
     ya   = '%y',
-    grep = 'Telescope live_grep',
-    nof  = 'Telescope oldfiles',
+    grep = 'Telescope live_grep<CR>',
+    nof  = 'Telescope oldfiles<CR>',
     cdp  = 'cd %:p:h',
     remove = 'Remove',
 }
