@@ -43,13 +43,14 @@ opt.path = '.'
 -- ../../after/ftplugin/lua.lua
 vim.api.nvim_create_augroup('LuaSettings', { clear = true })
 
+
+vim.o.number = true
+
 vim.api.nvim_create_autocmd('FileType', {
     group = 'LuaSettings',
     pattern = 'lua',
     callback = function()
-        vim.opt_local.number = true
         vim.opt_local.expandtab = true
-        vim.o.number = true
     end,
 })
 
