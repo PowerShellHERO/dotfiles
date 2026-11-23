@@ -12,9 +12,14 @@ os.execute() だと表示変になる。vim.fn.system() を使う。
 
 --]]
 
-local spzenhan_path = '~/bin/spzenhan.exe'
+local zenhan = '~/.local/bin/spzenhan.exe'
+local zenhan_path = vim.fn.expand(zenhan)
+local ime_on  = zenhan_path .. ' 1'
+local ime_off = zenhan_path .. ' 0'
 
-if not vim.uv.fs_stat(vim.fn.expand(spzenhan_path)) then
+
+
+if not vim.uv.fs_stat(zenhan_path) then
     return {}
 end
 
@@ -33,14 +38,16 @@ end
 
 M.ime_on = function()
     -- IME を on にする
-    local state = vim.fn.system('~/bin/spzenhan.exe 1')
-    return state:sub(1, 1)
+    local state = vim.fn.system(ime_on)
+    -- local state = vim.system({zenhan_path, '1'}, { text = true }):wait().stdout
+    return vim.fn.trim(state)
 end
 
 M.ime_off = function()
     -- IME を off にする
-    local state = vim.fn.system('~/bin/spzenhan.exe 0')
-    return state:sub(1, 1)
+    local state = vim.fn.system(ime_off)
+    -- local state = vim.system({zenhan_path, '0'}, { text = true }):wait().stdout
+    return vim.fn.trim(state)
 end
 
 M.insert_leave = function()
