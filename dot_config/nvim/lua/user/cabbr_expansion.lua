@@ -21,11 +21,16 @@ _G.set_search_alias(search_aliases)
 
 --]]
 
+local function _remove_abbrtrigger()
+    vim.fn.getchar()
+    return ''
+end
+
 local function cabbrev(lhs, rhs)
     vim.keymap.set('ca', lhs, function()
         if vim.fn.getcmdtype() == ':'
             and vim.fn.getcmdline():match([[^%s*[%d%.,;%$%%'<>%+%-]*%s*]] .. vim.pesc(lhs) .. '$') then
-            return rhs
+            return _remove_abbrtrigger() .. rhs
         end
         return lhs
     end, { expr = true })
