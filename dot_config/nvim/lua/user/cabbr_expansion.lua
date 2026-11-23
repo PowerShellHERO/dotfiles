@@ -21,16 +21,22 @@ _G.set_search_alias(search_aliases)
 
 --]]
 
-local function _remove_abbrtrigger()
-    vim.fn.getchar()
-    return ''
+local function _abbrtrigger()
+    -- Enter か Space が引き金
+    -- Enter (13) なら Enter を返す
+    if 13 == vim.fn.getchar() then
+        return '<CR>'
+    else
+        -- ちな space は 32
+        return ''
+    end
 end
 
 local function cabbrev(lhs, rhs)
     vim.keymap.set('ca', lhs, function()
         if vim.fn.getcmdtype() == ':'
             and vim.fn.getcmdline():match([[^%s*[%d%.,;%$%%'<>%+%-]*%s*]] .. vim.pesc(lhs) .. '$') then
-            return _remove_abbrtrigger() .. rhs
+            return rhs .. _abbrtrigger()
         end
         return lhs
     end, { expr = true })
