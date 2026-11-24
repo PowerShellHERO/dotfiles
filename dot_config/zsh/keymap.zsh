@@ -48,8 +48,10 @@ autoload -U edit-command-line
 zle -N edit-command-line
 
 edit-and-accept-line() {
+    export EDITOR=vim
     zle edit-command-line
     zle accept-line
+    export EDITOR=nvim
 }
 zle -N edit-and-accept-line
 bindkey '^V' edit-and-accept-line
