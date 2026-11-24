@@ -112,28 +112,28 @@ vim.keymap.set('n', '<Leader>f', vim.lsp.buf.format)
 -- git blame
 -- --  現在行の Git blame（作者と日時まで）を簡易表示
 vim.api.nvim_create_user_command('Blame', function()
-  -- 現在の行番号とファイルパスを取得
-  local line = vim.fn.line('.')
-  local file = vim.fn.expand('%')
+    -- 現在の行番号とファイルパスを取得
+    local line = vim.fn.line('.')
+    local file = vim.fn.expand('%')
 
-  -- git blame コマンドを実行して結果を取得
-  local cmd = string.format('git blame -L %d,%d %s', line, line, vim.fn.shellescape(file))
-  local result = vim.fn.system(cmd)
+    -- git blame コマンドを実行して結果を取得
+    local cmd = string.format('git blame -L %d,%d %s', line, line, vim.fn.shellescape(file))
+    local result = vim.fn.system(cmd)
 
-  -- エラー時やGit管理外のファイルの場合はそのまま表示して終了
-  if vim.v.shell_error ~= 0 or result == '' then
-    print(result)
-    return
-  end
+    -- エラー時やGit管理外のファイルの場合はそのまま表示して終了
+    if vim.v.shell_error ~= 0 or result == '' then
+        print(result)
+        return
+    end
 
-  -- ')' の位置を探して、それ以降（コード本文）をカットする
-  local paren_pos = string.find(result, '%)')
-  if paren_pos then
-    result = string.sub(result, 1, paren_pos)
-  end
+    -- ')' の位置を探して、それ以降（コード本文）をカットする
+    local paren_pos = string.find(result, '%)')
+    if paren_pos then
+        result = string.sub(result, 1, paren_pos)
+    end
 
-  -- 改行コードを取り除いて表示
-  print(vim.trim(result))
+    -- 改行コードを取り除いて表示
+    print(vim.trim(result))
 end, {})
 
 -- list or List Indent
@@ -210,14 +210,14 @@ vim.opt.path:append(gemini_post .. "**")
 
 --- Insert YAML
 vim.api.nvim_create_user_command('Meta', function()
-  if vim.api.nvim_buf_get_lines(0, 0, 1, false)[1] == '---' then
-    return
-  end
-  vim.api.nvim_buf_set_lines(0, 0, 0, false, {
-    '---',
-    'date: ' .. os.date('%Y-%m-%d %H:%M:%S'),
-    '---',
-  })
+    if vim.api.nvim_buf_get_lines(0, 0, 1, false)[1] == '---' then
+        return
+    end
+    vim.api.nvim_buf_set_lines(0, 0, 0, false, {
+        '---',
+        'date: ' .. os.date('%Y-%m-%d %H:%M:%S'),
+        '---',
+    })
 end, {})
 
 
@@ -226,22 +226,28 @@ end, {})
 vim.api.nvim_create_user_command("Remove", function()
     local current_file = vim.fn.expand("%:t")
     vim.fn.setreg('/', current_file)
+
     local oil = require("oil")
+    local option = {
+        view_options = {
+            show_hidden = true,
+        },
+    }
 
     -- コールバック関数で呼ぶ
-    oil.open(nil, nil, function()
-        local pos = vim.fn.search(current_file, "W")
-        if pos == 0 then
-            vim.notify("File not found: " .. current_file, vim.log.levels.WARN)
-            return
-        end
+    oil.open(nil, option, function()
 
         -- oil の描画を待ち切る
         vim.defer_fn(function()
+            local pos = vim.fn.search(current_file, "W")
+            if pos == 0 then
+                vim.notify("File not found: " .. current_file, vim.log.levels.WARN)
+                -- return
+            end
             vim.cmd.normal({ "dd", bang = true })
             -- oil.save({ confirm = false })
             print('del: ' .. current_file)
-        end, 100)
+        end, 200)
 
     end)
 end, { desc = "Remove current file with Oil" })
