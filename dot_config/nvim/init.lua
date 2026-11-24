@@ -14,9 +14,9 @@
 
 --]]
 
-function pp(v)
+function pp(v)  -- pretty print table (GLOBAL)
     print(vim.inspect(v))
-end -- pretty print table
+end
 
 require('config.options')
 require('config.keymaps')
@@ -47,15 +47,14 @@ local cmd_aliases = {
 }
 
 local search_aliases = {
-  t = 'TODO',
-  f = [[function\|def\>]],
-  h = '^## ',
+    t = 'TODO',
+    f = [[function\|def\>]],
+    h = '^## ',
 }
 
 -- set
 _G.set_cmd_alias(cmd_aliases)
 _G.set_search_alias(search_aliases)
 
-
 -- }}}
---
+
