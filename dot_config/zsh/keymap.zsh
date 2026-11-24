@@ -46,7 +46,13 @@ bindkey "^f" forward-word
 export EDITOR=nvim
 autoload -U edit-command-line
 zle -N edit-command-line
-bindkey '^v' edit-command-line
+
+edit-and-accept-line() {
+    zle edit-command-line
+    zle accept-line
+}
+zle -N edit-and-accept-line
+bindkey '^V' edit-and-accept-line
 
 # }}}
 
