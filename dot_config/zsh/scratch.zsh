@@ -70,10 +70,11 @@ alias ds='chezmoi status | grep -v "^ R"'
 
 alias .='cd ..'
 alias pi=/home/linuxbrew/.linuxbrew/bin/python3
-alias ls=ls\ --color=auto
+alias la=ls\ -1f\ --color=auto
+alias ls=ls\ -1\ --color=auto
 alias vi=nvim
 ### nvim を less 代わりに使う
-alias vl=nvim\ -R
+alias vl=vi\ -R\ -c\ 'set\ filetype=man'
 ## ## やりすぎ？
 ## export PAGER=nvim\ -R
 
