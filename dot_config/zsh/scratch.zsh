@@ -69,7 +69,6 @@ alias ds='chezmoi status | grep -v "^ R"'
 ## ===============================
 
 alias .='cd ..'
-alias pi=/home/linuxbrew/.linuxbrew/bin/python3
 alias la=ls\ -1f\ --color=auto
 alias ls=ls\ -1\ --color=auto
 alias vi=nvim
@@ -217,7 +216,8 @@ alias gl="git log --name-status --date=format:'%Y-%m-%d %H:%M' --pretty=format:'
 function venv() {
     if [[ ! -d ".venv" ]]; then
         echo "venv new!"
-        python3 -m venv .venv
+        uv venv
+        # python3 -m venv .venv
     fi
 
     source .venv/bin/activate
@@ -321,7 +321,7 @@ bindkey '^o' fzf-cd-widget
 
 autoload -Uz bashcompinit
 bashcompinit
-alias fman="compgen -c | fzf | xargs man"
+alias fman="compgen -c | grep -v '^_' | fzf | xargs man"
 
 ### }}}
 
