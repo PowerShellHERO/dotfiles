@@ -1,0 +1,32 @@
+
+format = """
+$container\
+$directory\
+$git_status\
+$custom\
+$python\
+$cmd_duration\
+$line_break\
+$character\
+"""
+
+add_newline = true
+
+[custom.todo]
+detect_files = ['TODO.md']
+# head -n 1 ./TODO.md | cut -d ":" -f 2
+command = """
+head -n 1 ./TODO.md | sed 's/.*:\\s//g'
+"""
+format = "$output"
+# format = " [TODO: $output]($style)"
+# style = "bold yellow"
+
+[cmd_duration]
+min_time = 2000
+format = " ⌛️ [$duration]($style)"
+
+[python]
+pyenv_version_name = true
+format = ' [${symbol}(\($virtualenv\) )]($style)'
+
