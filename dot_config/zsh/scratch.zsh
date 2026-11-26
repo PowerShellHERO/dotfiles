@@ -80,11 +80,27 @@ alias vl=vi\ -R\ -c\ 'set\ filetype=man'
 ## man で引数を撮って 'nvim -R' に渡す。さらに filetype=man を追加。
 ## function man() { man $1 | nvim -R ... } みたいな。
 
-## compgen -c | fzf | xarges man
+### fman: compgen search with fzf
+autoload -Uz bashcompinit
+bashcompinit
+alias fman="compgen -c | grep -v '^_' | fzf | xargs man"
+
+# nvim で最近開いたファイル:
+# -> :Telescope oldfiles
+alias nof="vi -c ':Telescope oldfiles'"
+
 
 ## export
 
 export LESS='-R -X -i -P ?f%f:(stdin).  ?lb%lb?L/%L..  [?eEOF:?pb%pb\%..]'
+
+## ===============================
+##             :Macro
+## ===============================
+
+alias -g 1null='1> /dev/null'
+alias -g 2null='2> /dev/null'
+alias -g 12null='> /dev/null 2>&1'
 
 ## ===============================
 ##     :History_and_Completion
@@ -316,18 +332,6 @@ export FZF_TMUX_OPTS=" -p90%,70% "
 
 # fzf-cd-widget == -ALT_C_COMMAND 適応
 bindkey '^o' fzf-cd-widget
-
-### fman: compgen search with fzf {{{
-
-autoload -Uz bashcompinit
-bashcompinit
-alias fman="compgen -c | grep -v '^_' | fzf | xargs man"
-
-### }}}
-
-# nvim で最近開いたファイル:
-# -> :Telescope oldfiles
-alias nof="vi -c ':Telescope oldfiles'"
 
 ## gg() {{{
 
