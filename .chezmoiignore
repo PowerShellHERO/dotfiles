@@ -1,3 +1,7 @@
+{{- if eq .chezmoi.osRelease.id "nixos" }}
+run_once_*
+{{- end }}
+
 README.md
 install.sh
 TODO.md
