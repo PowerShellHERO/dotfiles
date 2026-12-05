@@ -44,40 +44,12 @@ zsh_add_file "$ZDOTDIR/scratch.zsh"
 zsh_add_plugin "zsh-users/zsh-syntax-highlighting"
 zsh_add_plugin "zsh-users/zsh-autosuggestions"
 
-### add Homebrew {{{
+### add starship {{{
 
-if [[ -x /home/linuxbrew/.linuxbrew/bin/brew ]]; then
-    eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
-else
-    echo "Homebrew が見つかりません。インストールします..."
-
-    sudo apt update
-    sudo apt install -y build-essential procps curl file git
-    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-    eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
-fi
-
-# }}}
-### add Starship {{{
-
-if [[ -a /usr/local/bin/starship ]]; then
-    eval "$(starship init zsh)"
-else
-    echo "Starship が見つかりません。インストールします..."
-
-    curl -sS https://starship.rs/install.sh | sh
-
-    if command -v starship >/dev/null 2>&1; then
-        eval "$(starship init zsh)"
-    else
-        warn "  FAILED TO INSTALL: Starship"
-        echo
-    fi
-fi
-
+eval "$(starship init zsh)"
 PS2='❯ '
 
-### }}}
+#}}}
 ### add fzf {{{
 
 eval "$(fzf --zsh)"
