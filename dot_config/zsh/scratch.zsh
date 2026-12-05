@@ -74,15 +74,11 @@ alias ls=ls\ -1\ --color=auto
 alias vi=nvim
 ### nvim を less 代わりに使う
 alias vl=vi\ -R\ -c\ 'set\ filetype=man'
-## ## やりすぎ？
-## export PAGER=nvim\ -R
-
-## man で引数を撮って 'nvim -R' に渡す。さらに filetype=man を追加。
-## function man() { man $1 | nvim -R ... } みたいな。
 
 ### fman: compgen search with fzf
 autoload -Uz bashcompinit
 bashcompinit
+export MANPAGER="vim +MANPAGER --not-a-term -"
 alias fman="compgen -c | grep -v '^_' | fzf | xargs man"
 
 # nvim で最近開いたファイル:
@@ -455,4 +451,30 @@ fi
 }
 
 # }}}
+
+## log, re
+
+devroot() {
+    git rev-parse --show-toplevel 2null
+}
+
+log() {
+    root=$(devroot)
+    if [ -z $root ]; then
+        echo '  devroot not found'
+        return 1
+    else
+        mkdir -p $root/devlog/
+        nvim $root/devlog/log.md
+    fi
+}
+
+re() {
+    root=$(devroot)
+    nvim ${root:-${PWD}}/README.md
+}
+
+watchjj() {
+    watch -n 5 --color jj --no-pager --ignore-working-copy log --color=always
+}
 
