@@ -2,6 +2,7 @@
 set -euo pipefail
 
 # root 用に，最低限の設定ファイル (vim, bash) を配置する
+# curl -fsSL https://raw.githubusercontent.com/PowerShellHERO/dotfiles/main/minimal.sh | bash
 
 ## 仕様
 ## 設定ファイル `.config/...` が存在しないなら github から DL
@@ -26,7 +27,7 @@ main() {
     TARGET_GID="$(id -g "$TARGET_USER")"
 
     CONFIG_DIR="$TARGET_HOME/.config"
-    REPO_URL="https://raw.githubusercontent.com/USER/REPO/main/dot_config"
+    REPO_URL="https://raw.githubusercontent.com/PowerShellHERO/dotfiles/main/dot_config"
 
     setup "$REPO_URL/vim/vimrc"        "$CONFIG_DIR/vim/vimrc"     "/root/.vimrc"
     setup "$REPO_URL/bash/dot_bashrc"  "$CONFIG_DIR/bash/.bashrc"  "/root/.bashrc"
