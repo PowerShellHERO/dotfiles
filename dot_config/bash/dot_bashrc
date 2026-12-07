@@ -3,17 +3,21 @@
 
 set -o ignoreeof
 complete -d cd
-complete -c man
 complete -v unset
 
 # Arias
 
-alias vi='nvim'
+alias vi='vim'
 alias la='ls -a -l --color=auto'
 
 export PAGER=less
 export EDITOR=vim
 export LESS='-X -i -P ?f%f:(stdin).  ?lb%lb?L/%L..  [?eEOF:?pb%pb\%..]'
 
-. "$HOME/.cargo/env"
+# Prompt
+if [ "$EUID" -eq 0 ]; then
+    PS1='\[\e[1;31m\]\u@\h\[\e[0m\]:\w# '
+else
+    PS1='\[\e[1;32m\]\u@\h\[\e[0m\]:\w\$ '
+fi
 
