@@ -1,18 +1,18 @@
 
-```
+```sh
 curl -fsSL https://raw.githubusercontent.com/PowerShellHERO/dotfiles/refs/heads/main/install.sh | bash
 ```
 
   and
 
-```
+```sh
 source ~/.zshenv
 source ~/.config/zsh/.zshrc
 ```
 
   You can run it all at once.
 
-```
+```sh
 curl -fsSL https://raw.githubusercontent.com/PowerShellHERO/dotfiles/refs/heads/main/install.sh | bash
 source ~/.zshenv
 source ~/.config/zsh/.zshrc
@@ -20,7 +20,14 @@ source ~/.config/zsh/.zshrc
 
 　WSL で IME が欲しい時
 
-```
+```sh
 cp /mnt/c/Users/<cat>/Desktop/src/spzenhan.exe ~/.local/bin/
+```
+
+
+　minimal config for root
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/PowerShellHERO/dotfiles/main/minimal.sh | bash
 ```
 
