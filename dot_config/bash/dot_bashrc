@@ -21,3 +21,21 @@ else
     PS1='\[\e[1;32m\]\u@\h\[\e[0m\]:\w\$ '
 fi
 
+_semicolon_to_colon_if_empty() {
+    if [[ -z "$READLINE_LINE" ]]; then
+       	READLINE_LINE=":"
+       	READLINE_POINT=1
+    else
+    local before="${READLINE_LINE:0:$READLINE_POINT}"
+    local after="${READLINE_LINE:$READLINE_POINT}"
+    READLINE_LINE="${before};${after}"
+    READLINE_POINT=$((READLINE_POINT + 1))
+    fi
+}
+
+bind -x '";": _semicolon_to_colon_if_empty'
+
+:p() {
+    exit
+}
+
