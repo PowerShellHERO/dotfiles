@@ -60,6 +60,7 @@ setup() {
 
     # Download if missing
     if [ ! -e "$src" ]; then
+        echo ""
         echo "download: github -> $src"
         tmp="$(mktemp "${src}.XXXXXX")"
         if curl -fsSL "$url" -o "$tmp"; then
