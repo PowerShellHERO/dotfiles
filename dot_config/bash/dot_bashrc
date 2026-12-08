@@ -35,7 +35,13 @@ _semicolon_to_colon_if_empty() {
 
 bind -x '";": _semicolon_to_colon_if_empty'
 
-:p() {
+:q() {
     exit
+}
+
+so() {
+    source  /root/.bashrc
+    bind -f /root/.inputrc
+    echo "  __source__"
 }
 
