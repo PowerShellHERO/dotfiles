@@ -1,3 +1,8 @@
+# /root/.inputrc
+
+# update
+# rm -rf /root/.config
+# curl -fsSL https://raw.githubusercontent.com/PowerShellHERO/dotfiles/main/minimal.sh | bash
 
 # Comamnd line complate
 
@@ -26,22 +31,48 @@ _semicolon_to_colon_if_empty() {
        	READLINE_LINE=":"
        	READLINE_POINT=1
     else
-    local before="${READLINE_LINE:0:$READLINE_POINT}"
-    local after="${READLINE_LINE:$READLINE_POINT}"
-    READLINE_LINE="${before};${after}"
-    READLINE_POINT=$((READLINE_POINT + 1))
+   	    local before="${READLINE_LINE:0:$READLINE_POINT}"
+        local after="${READLINE_LINE:$READLINE_POINT}"
+        READLINE_LINE="${before};${after}"
+        READLINE_POINT=$((READLINE_POINT + 1))
     fi
 }
-
 bind -x '";": _semicolon_to_colon_if_empty'
+bind -m vi-insert -x '"\C-e": _ctrl_e_smart'
+
+_ctrl_e_smart() {
+    if [[ -z "$READLINE_LINE" ]]; then
+        printf '\033c'
+        READLINE_LINE=""
+        READLINE_POINT=0
+    else
+        READLINE_POINT=${#READLINE_LINE}
+    fi
+}
+bind -x '"\C-e": _ctrl_e_smart'
 
 :q() {
     exit
 }
 
 so() {
-    source  /root/.bashrc
     bind -f /root/.inputrc
-    echo "  __source__"
+    echo " __inputrc__"
+    source  /root/.bashrc
+    echo "  __bashrc__"
 }
+
+co() {
+    vim /root/.bashrc
+}
+
+update() {
+    rm -rf /root/.config
+    curl -fsSL https://raw.githubusercontent.com/PowerShellHERO/dotfiles/main/minimal.sh | bash
+}
+
+c() {
+	echo -e "\033c"
+}
+
 
