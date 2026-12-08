@@ -60,7 +60,7 @@ setup() {
 
     # Download if missing
     if [ ! -e "$src" ]; then
-        echo "download: $url -> $src"
+        echo "download: github -> $src"
         tmp="$(mktemp "${src}.XXXXXX")"
         if curl -fsSL "$url" -o "$tmp"; then
             chmod 644 "$tmp"
@@ -76,7 +76,7 @@ setup() {
     fi
 
     as_root ln -sfnT "$src" "$link"
-    echo "link: $link -> $src"
+    echo "link    : $link -> $src"
 }
 
 main "$@"
