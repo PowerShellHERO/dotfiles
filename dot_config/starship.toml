@@ -1,6 +1,8 @@
 
 format = """
 $container\
+$hostname\
+$username\
 $directory\
 $git_status\
 $custom\
@@ -29,4 +31,16 @@ format = " ⌛️ [$duration]($style)"
 [python]
 pyenv_version_name = true
 format = ' [${symbol}(\($virtualenv\) )]($style)'
+
+[hostname]
+ssh_only = true
+ssh_symbol = " 🌐 "
+format = "[$ssh_symbol$hostname]($style) in $username"
+style = "red"
+
+[username]
+show_always = false
+format = "[$user]($style)@ "
+style_user = "cyan"
+style_root = "red"
 
