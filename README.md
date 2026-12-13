@@ -31,3 +31,8 @@ cp /mnt/c/Users/<cat>/Desktop/src/spzenhan.exe ~/.local/bin/
 curl -fsSL https://raw.githubusercontent.com/PowerShellHERO/dotfiles/main/minimal.sh | bash
 ```
 
+
+## 後でやる
+
+　mozc の反映には `fcitx5 -dr` が必要。
+
