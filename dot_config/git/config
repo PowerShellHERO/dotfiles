@@ -20,3 +20,9 @@
 [diff]
     colorMoved = default
 
+[credential "https://github.com"]
+	helper = 
+	helper = !/nix/store/9rjcw2f0a8n3d8s0asswyfp47nn1yir3-gh-2.106.0/bin/.gh-wrapped auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !/nix/store/9rjcw2f0a8n3d8s0asswyfp47nn1yir3-gh-2.106.0/bin/.gh-wrapped auth git-credential
