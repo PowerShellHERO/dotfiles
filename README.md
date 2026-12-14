@@ -36,3 +36,7 @@ curl -fsSL https://raw.githubusercontent.com/PowerShellHERO/dotfiles/main/minima
 
 　mozc の反映には `fcitx5 -dr` が必要。
 
+　`fcitx -dr >/dev/null 2>&1` 推奨。GUI から設定を開いた時などに，
+debugprint が terminal を侵食する。
+
+
