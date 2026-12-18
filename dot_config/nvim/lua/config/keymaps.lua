@@ -102,15 +102,36 @@ keymap('n', 'A', ':%y<CR>', opts)
 -- keymap('i', '<C-t>', '<Esc>ea', opts) -- used Tmux Leader Key
 keymap('n', '<C-e>', 'xhep', opts)
 
--- keymap('n', 'd,', 'dt，', opts)
--- keymap('n', 'd.', 'df。', opts)
+-- local function move_to(chars)
+--     local chars = '[' .. chars .. ']'
+--     vim.fn.search(chars, 'W', vim.fn.line('.'))
+-- 
+--     local col = vim.api.nvim_win_get_cursor(0)[2] -- 0-indexedの列番号
+--     local char = vim.api.nvim_get_current_line():sub(col + 1, col + 1)
+--     if string.find(chars, char) then
+--         vim.cmd('normal! l')
+--     end
+-- end
 local function move_to(chars)
-    local chars = '[' .. chars .. ']'
-    vim.fn.search(chars, 'W', vim.fn.line('.'))
+    local pat = '[' .. chars .. ']'
+    local line = vim.fn.line('.')
 
-    local col = vim.api.nvim_win_get_cursor(0)[2] -- 0-indexedの列番号
-    local char = vim.api.nvim_get_current_line():sub(col + 1, col + 1)
-    if string.find(chars, char) then
+    -- まず現在行を探す
+    local found = vim.fn.search(pat, 'W', line) ~= 0
+
+    -- なければ次の行の先頭から探す(次の行になければカーソルは元のまま)
+    if not found and line < vim.fn.line('$') then
+        local save = vim.fn.getpos('.')
+        vim.fn.cursor(line + 1, 1)
+        -- 'c' で行頭の文字もマッチ対象にする
+        found = vim.fn.search(pat, 'cW', line + 1) ~= 0
+        if not found then
+            vim.fn.setpos('.', save)
+        end
+    end
+
+    -- 句読点自体を範囲に含めるため1文字進める
+    if found then
         vim.cmd('normal! l')
     end
 end
