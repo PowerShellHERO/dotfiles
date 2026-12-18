@@ -29,6 +29,7 @@ require('user.file_navigation').setup()
 require('user.timestamp')
 require('user.google')
 require('user.cabbr_expansion')
+require('user.comment_fold').setup()
 
 -- abbreviations {{{
 
