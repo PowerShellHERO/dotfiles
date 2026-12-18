@@ -246,7 +246,8 @@ function venv() {
 
 function dive() {
 
-    local DIVE_DIR="$HOME/workspace"
+    # local DIVE_DIR="$HOME/workspace"
+    local DIVE_DIR="$PWD"
     local name="${1:-$(date +%Y%m%d)}"
     local dir="$DIVE_DIR/$name"
     local n=2
@@ -258,7 +259,7 @@ function dive() {
 
     mkdir -p "$dir" || return
     cd "$dir" || return
-    touch README.md
+    # touch README.md
 }
 
 trash-project() {

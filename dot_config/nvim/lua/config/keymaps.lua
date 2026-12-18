@@ -1,4 +1,4 @@
--- Linux Ubuntu
+-- Linux
 
 local keymap = vim.keymap.set
 local opts = { noremap = true, silent = true }
@@ -48,15 +48,15 @@ vim.keymap.set('i', '<C-Space>', ' ', { noremap = true })
 keymap('n', '<Leader>w', '<cmd>w<CR>', opts)
 keymap('n', '<Leader>q', '<cmd>bdel<CR>', opts)
 
--- COMPLETE
-keymap('c', '<C-j>', '<C-n>', opts)
+-- -- COMPLETE
+-- keymap('c', '<C-j>', '<C-n>', opts)
 
 -- UNDO, REDO
 keymap('n', '<C-u>', 'u', opts)
 keymap('v', '<C-u>', '<ESC>:undo<CR>', opts)
 
--- ESC, INSER:T
-keymap({ 'i', 'c' }, '<C-o>', '<Esc>', opts)
+-- ESC, INSERT
+-- keymap({ 'i', 'c' }, '<C-o>', '<Esc>', opts)
 keymap('v', '<C-o>', '<Esc>', opts)
 keymap('i', '<C-c>', '<C-o>', opts)
 -- keymap('n', 'o', 'o<Esc>o', opts)
@@ -65,7 +65,9 @@ keymap('n', '<C-h>', 'I', opts)
 keymap('n', '<Esc><Esc>', '<cmd>nohlsearch<CR>')
 
 -- SWITCH BUFFER
-keymap('n', 'gt', '<cmd>bnext<CR>', opts)
+-- [TODO] gt を gf, gf を gt にして
+-- buffer next / prev を -, = 手になじませる
+-- keymap('n', 'gt', '<cmd>bnext<CR>', opts)
 keymap('n', '-', '<cmd>bnext<CR>', opts)
 keymap('n', '=', '<cmd>bprevious<CR>', opts)
 
@@ -90,8 +92,8 @@ keymap('n', 'zr', 'zX', opts)
 
 -- OTHER
 keymap('i', '<C-v>', '<Esc>v', opts)
-keymap('n', 'vat', 'va<', opts)
-keymap('n', 'vit', 'vi<', opts)
+-- keymap('n', 'vat', 'va<', opts) -- cat に置き換え予定
+-- keymap('n', 'vit', 'vi<', opts)
 keymap('n', '<C-z>', function()
     vim.cmd('edit!')
     vim.cmd('normal! zz')
@@ -130,28 +132,31 @@ vim.keymap.set('n', 'f,', function()
 end)
 
 
+-- [TODO]
+-- cnore <C-w> 以外は移行できるかと思ったけど
+-- そもそも <C-w> は default で backword delete だった
+-- 完全に lua に移行できると思う。
 vim.cmd([[
 " KILL {
 
-noremap! <C-d> <C-h>
+" noremap! <C-d> <C-h>
 
 " }
 " MOVE: UP, DOWN {
 
 nnoremap k gk
 nnoremap n gj
-" vnoremap n j
-" vnoremap j n
 
 " noremap! == inore + cnore
-noremap! <C-k> <UP>
-noremap! <C-n> <DOWN>
+" noremap! <C-k> <UP>
+" noremap! <C-n> <DOWN>
 
-" inoremap <C-k> <C-o>gk
-" inoremap <C-n> <C-o>gj
+" inoremap <C-k> <UP>
+" inoremap <C-n> <DOWN>
+
 inoremap <C-j> <C-n>
 "" window command
-nnoremap <c-w>n <c-w>j
+" nnoremap <c-w>n <c-w>j
 
 noremap u {zz
 noremap e }zz
@@ -159,11 +164,15 @@ noremap e }zz
 " }
 " MOVE: LEFT, RIGHT {
 
-noremap! <C-l> <RIGHT>
-noremap! <C-h> <LEFT>
-noremap! <C-e> <End>
+" noremap! <C-l> <RIGHT>
+" noremap! <C-h> <LEFT>
+" noremap! <C-e> <End>
+inoremap <C-l> <RIGHT>
+inoremap <C-h> <LEFT>
+" inoremap <C-e> <End>
+
 inoremap <C-u> <ESC>^i
-cnoremap <C-u> <HOME>
+" cnoremap <C-u> <HOME>
 map L $
 map H ^
 nnoremap <C-l> A
@@ -214,9 +223,12 @@ keymap('n', 'go', function()
 end, opts) -- show outline
 
 -- motion, operator
+-- n <-> j
+vim.keymap.set("o", "n", "j")
+vim.keymap.set("o", "j", "n")
 -- (cia), (argument) caa は小指が辛いけど，ほぼ使わない
-vim.keymap.set("o", "ia", "i(", { remap = true })
-vim.keymap.set("o", "aa", "a(", { remap = true })
+vim.keymap.set({"o", "x"}, "ia", "i(")
+vim.keymap.set({"o", "x"}, "aa", "a(")
 
 -- <cat> del placeholder
 vim.keymap.set("n", "cat", function()
@@ -227,3 +239,39 @@ vim.keymap.set("n", "cat", function()
 
     vim.cmd("normal! ca<")
 end, { desc = "Change next <cat>" })
+
+
+-- cmd mode
+-- 徐々に vim.cmd から以降予定
+
+local function cmdline_move(key)
+    return function()
+        if vim.fn.wildmenumode() == 1 then
+            return '<C-e>' .. key
+        end
+        return key
+    end
+end
+
+keymap('c', '<C-h>', cmdline_move('<Left>'),  { expr = true })
+keymap('c', '<C-l>', cmdline_move('<Right>'), { expr = true })
+keymap('c', '<C-n>', cmdline_move('<Down>'),  { expr = true })
+keymap('c', '<C-k>', cmdline_move('<Up>'),    { expr = true })
+keymap('c', '<C-j>', '<Right>') -- C-j / C-p で補完候補選択
+keymap({'i', 'c'}, '<C-o>', '<Esc>'  ) -- 'c' では <C-c> 相当にしたい
+keymap({'i', 'c'}, '<C-d>', '<BS>'   )
+keymap({'i', 'c'}, '<C-e>', '<END>'  )
+keymap('c', '<C-u>', '<HOME>' )
+
+local function cmdline_copy()
+    vim.fn.setreg('+', vim.fn.getcmdline())
+    return '<C-c>'
+end
+
+vim.keymap.set('c', '<C-a>', cmdline_copy, { expr = true })
+
+
+-- INSERT
+keymap('i', '<C-n>', '<Down>' )
+keymap('i', '<C-k>', '<Up>'   )
+
