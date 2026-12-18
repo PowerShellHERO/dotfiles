@@ -6,13 +6,20 @@ vim.opt.formatexpr = 'autofmt#japanese#formatexpr()'
 vim.opt.formatoptions:append('mB') -- single byte 文字の行連結で空白を足す
 -- vim.opt.wrap = true
 
-vim.keymap.set('n', '<leader>i', 'gg=G<C-o>', { desc = 'Re-Indent buffer' })
-
-vim.opt.wildmode = 'noselect'
+-- コマンド補完，末尾が `!` 以外の時
+-- vim.opt.wildmode = 'noselect'
+vim.opt.wildmode = 'noselect:lastused,full'
 vim.api.nvim_create_autocmd('CmdlineChanged', {
     pattern = ':',
     callback = function()
-        vim.fn.wildtrigger()
+        local cmdline = vim.fn.getcmdline()
+
+        if cmdline:match('!$') then
+            -- vim.notify(vim.inspect(cmdline))
+            return
+        end
+
+       vim.fn.wildtrigger()
     end,
 })
 
@@ -222,7 +229,7 @@ end, {})
 
 
 -- 削除関数
--- そのまま p で移動も出来ます！
+-- そのまま p で移動も出来ます！ (cut -> paste)
 vim.api.nvim_create_user_command("Remove", function()
     local current_file = vim.fn.expand("%:t")
     vim.fn.setreg('/', current_file)
