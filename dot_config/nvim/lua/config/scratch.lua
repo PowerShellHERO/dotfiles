@@ -259,3 +259,13 @@ vim.api.nvim_create_user_command("Remove", function()
     end)
 end, { desc = "Remove current file with Oil" })
 
+
+-- vipgq, 段落整形して，カーソルを元の位置を戻す。
+local function p_fmt()
+    local pos = vim.api.nvim_win_get_cursor(0)
+    vim.cmd([[normal! vipgq]])
+    vim.api.nvim_win_set_cursor(0, pos)
+end
+
+vim.keymap.set("n", "gp", p_fmt, { desc = "Format paragraph and restore cursor" })
+
