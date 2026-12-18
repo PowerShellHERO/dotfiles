@@ -104,6 +104,22 @@ alias -g 12null='> /dev/null 2>&1'
 #
 # ref: https://github.com/yammerjp/dotfiles/blob/main/.config/zsh/history.zsh
 
+autoload -Uz compinit
+compinit -d "$XDG_CACHE_HOME"/zsh/zcompdump-"$ZSH_VERSION"
+
+zmodload zsh/complist
+
+setopt MENU_COMPLETE
+
+# 選択中のアイテム色 ma=(背景, 文字，太字)
+zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS} 'ma=44;37;1'
+
+bindkey '^I' menu-expand-or-complete
+bindkey '^J' menu-complete
+bindkey '^P' reverse-menu-complete
+bindkey -M menuselect '^J' menu-complete
+bindkey -M menuselect '^P' reverse-menu-complete
+
 autoload -Uz history-search-end
 zstyle ':completion:*' menu select
 
@@ -113,18 +129,16 @@ fzf-select-history() {
   zle reset-prompt
 }
 
-zle -N fzf-select-history
-
 autoload -Uz up-line-or-beginning-search down-line-or-beginning-search
 zle -N up-line-or-beginning-search
 zle -N down-line-or-beginning-search
 
+zle -N fzf-select-history
+bindkey '^r' fzf-select-history
+
 # Bind arrow keys (adjust escape sequences for your terminal if needed)
 bindkey '^k' up-line-or-beginning-search
 bindkey '^n' down-line-or-beginning-search
-
-bindkey '^r' fzf-select-history
-
 
 HISTSIZE=50000 # メモリに保存するコマンド数
 SAVEHIST=100000 # ヒストリファイルに保存するコマンド数
@@ -166,11 +180,6 @@ setopt hist_ignore_space
 ## }
 ## zle -N select-history-perfect-matching
 ## bindkey '^r' select-history-perfect-matching#
-
-
-### -Completion-
-
-compinit -d "$XDG_CACHE_HOME"/zsh/zcompdump-"$ZSH_VERSION"
 
 # case prior
 zstyle ':completion:*' matcher-list 'm:{[:lower:]}={[:upper:]}' '+m:{[:upper:]}={[:lower:]}'
