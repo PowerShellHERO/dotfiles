@@ -112,6 +112,7 @@ keymap('n', '<C-e>', 'xhep', opts)
 --         vim.cmd('normal! l')
 --     end
 -- end
+-- d, d.
 local function move_to(chars)
     local pat = '[' .. chars .. ']'
     local line = vim.fn.line('.')
