@@ -79,7 +79,11 @@ alias vl=vi\ -R\ -c\ 'set\ filetype=man'
 autoload -Uz bashcompinit
 bashcompinit
 export MANPAGER="vim +MANPAGER --not-a-term -"
-alias fman="compgen -c | grep -v '^_' | fzf | xargs man"
+# alias fman="compgen -c | grep -v '^_' | fzf | xargs man"
+fman() {
+    # man -k . | fzf | awk '{print $1}'
+    man -k . | fzf | awk '{print $1}' | xargs man
+}
 
 # nvim で最近開いたファイル:
 # -> :Telescope oldfiles
@@ -486,5 +490,60 @@ re() {
 
 watchjj() {
     watch -n 5 --color jj --no-pager --ignore-working-copy log --color=always
+}
+
+
+NVIM_DEV_SERVER="$HOME/.cache/nvim/develop-server.sock"
+NVIM_TES_SERVER="$HOME/.cache/nvim/testing-server.sock"
+
+# _nvim_server
+_nvim_server() {
+    # server には g:nvim_server_role という変数をもたせる
+    # これ自体には大した機能はないが
+    # user command `:Q` で，`:q` の代わりに `:detach` にする
+    local socket="$1"
+    local role="$2"
+    local log="/tmp/nvim-${role}.log"
+
+    # 鯖起動時に log を空
+    : > "$log"
+
+    nvim --headless \
+        --listen "$socket" \
+        --cmd "let g:nvim_server_role = '$role'" \
+        </dev/null >"$log" 2>&1 &
+}
+
+_nvim-server-stop() {
+    local server="$1"
+
+    [[ -S "$server" ]] || {
+        echo "Server not found: $server"
+        return 1
+    }
+
+    nvim --server "$server" \
+        --remote-send '<C-\><C-N>:qa<CR>'
+}
+
+# nvim 鯖起動
+nvim-server-start() {
+    mkdir -p "$HOME/.cache/nvim"
+    _nvim_server "$NVIM_DEV_SERVER" 'dev'
+    _nvim_server "$NVIM_TES_SERVER" 'tes'
+}
+
+nvim-server-stop() {
+    _nvim-server-stop "$NVIM_DEV_SERVER"
+    _nvim-server-stop "$NVIM_TES_SERVER"
+}
+
+# サーバーに接続
+v() {
+    nvim --remote-ui --server "$NVIM_DEV_SERVER"
+}
+
+te() {
+    nvim --remote-ui --server "$NVIM_TES_SERVER"
 }
 
