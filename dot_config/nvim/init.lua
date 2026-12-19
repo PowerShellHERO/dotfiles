@@ -35,16 +35,17 @@ require('user.comment_fold').setup()
 
 local cmd_aliases = {
     s=[[s///g<Left><Left><Left>]],
-    meta = 'Meta',
-    memo = 'Memo',
-    ask  = 'Ask',
-    add  = '!chezmoi add %',
-    ya   = '%y',
-    grep = 'Telescope live_grep<CR>',
-    nof  = 'Telescope oldfiles<CR>',
-    cdp  = 'cd %:p:h',
+    meta   = 'Meta',
+    memo   = 'Memo',
+    ask    = 'Ask',
+    add    = '!chezmoi add %',
+    ya     = '%y',
+    grep   = 'Telescope live_grep<CR>',
+    nof    = 'Telescope oldfiles<CR>',
+    cdp    = 'cd %:p:h',
     remove = 'Remove',
     google = 'Google',
+    q      = 'Q',
 }
 
 local search_aliases = {
