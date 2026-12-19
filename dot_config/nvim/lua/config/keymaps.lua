@@ -297,3 +297,12 @@ vim.keymap.set('c', '<C-a>', cmdline_copy, { expr = true })
 keymap('i', '<C-n>', '<Down>' )
 keymap('i', '<C-k>', '<Up>'   )
 
+-- :q, server なら detach
+vim.api.nvim_create_user_command("Q", function()
+    if vim.g.nvim_server_role then
+        vim.cmd("detach")
+    else
+        vim.cmd("quit")
+    end
+end, {})
+
