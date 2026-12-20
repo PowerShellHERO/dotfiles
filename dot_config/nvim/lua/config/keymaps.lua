@@ -306,3 +306,8 @@ vim.api.nvim_create_user_command("Q", function()
     end
 end, {})
 
+-- Memo
+vim.api.nvim_create_user_command("Memo", function()
+    vim.cmd.edit("~/zetnote/SCRATCH.md")
+end, {})
+
