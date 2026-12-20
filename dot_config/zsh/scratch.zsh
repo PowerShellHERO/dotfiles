@@ -49,7 +49,7 @@ _popup_dotfilesdir() {
         -w 80% \
         -h 80% \
         -E "cd "$(chezmoi source-path)" && $SHELL"
-    }
+}
 
 ## cd chezmoi
 dot() {
@@ -128,9 +128,9 @@ autoload -Uz history-search-end
 zstyle ':completion:*' menu select
 
 fzf-select-history() {
-  BUFFER=$(history -n -r 1 | fzf --query "$LBUFFER" --reverse)
-  CURSOR=$#BUFFER
-  zle reset-prompt
+    BUFFER=$(history -n -r 1 | fzf --query "$LBUFFER" --reverse)
+    CURSOR=$#BUFFER
+    zle reset-prompt
 }
 
 autoload -Uz up-line-or-beginning-search down-line-or-beginning-search
@@ -259,20 +259,20 @@ function venv() {
 
 function dive() {
 
-    # local DIVE_DIR="$HOME/workspace"
-    local DIVE_DIR="$PWD"
-    local name="${1:-$(date +%Y%m%d)}"
-    local dir="$DIVE_DIR/$name"
-    local n=2
+# local DIVE_DIR="$HOME/workspace"
+local DIVE_DIR="$PWD"
+local name="${1:-$(date +%Y%m%d)}"
+local dir="$DIVE_DIR/$name"
+local n=2
 
-    while [[ -e "$dir" ]]; do
-        dir="$DIVE_DIR/${name}-${n}"
-        ((n++))
-    done
+while [[ -e "$dir" ]]; do
+    dir="$DIVE_DIR/${name}-${n}"
+    ((n++))
+done
 
-    mkdir -p "$dir" || return
-    cd "$dir" || return
-    # touch README.md
+mkdir -p "$dir" || return
+cd "$dir" || return
+# touch README.md
 }
 
 trash-project() {
@@ -285,30 +285,30 @@ trash-project() {
 
     [[ "$dir" != "/" ]] || {
         echo "Cannot remove root directory."
-        return 1
+            return 1
     }
 
-    name=$(basename -- "$dir")
-    mkdir -p -- "$trash" || return 1
+name=$(basename -- "$dir")
+mkdir -p -- "$trash" || return 1
 
-    # tree っぽいものを表示
-    find "../$name" -not -path '*/.*' | sed 's/[^/]*\//|-- /g'
-    echo
+# tree っぽいものを表示
+find "../$name" -not -path '*/.*' | sed 's/[^/]*\//|-- /g'
+echo
 
-    printf 'Move "%s" to trash? [y/N] ' "$dir"
-    read -r answer
-    [[ "$answer" == [yY] ]] || return 0
+printf 'Move "%s" to trash? [y/N] ' "$dir"
+read -r answer
+[[ "$answer" == [yY] ]] || return 0
 
-    dest="$trash/$name"
-    # 重複なら timestamp を足す
-    if [[ -e "$dest" ]]; then
-        dest="$trash/${name}_$(date +%Y%m%d_%H%M%S)"
-    fi
+dest="$trash/$name"
+# 重複なら timestamp を足す
+if [[ -e "$dest" ]]; then
+    dest="$trash/${name}_$(date +%Y%m%d_%H%M%S)"
+fi
 
-    mv -- "$dir" "$dest" || return 1
+mv -- "$dir" "$dest" || return 1
 
-    echo "Moved to: $dest"
-    cd "$DIVE_DIR" || return 1
+echo "Moved to: $dest"
+cd "$DIVE_DIR" || return 1
 }
 
 
@@ -421,7 +421,7 @@ function :a {
     local result query selection
 
     result=$(tmux list-sessions -F '#{session_name}' |
-           fzf --print-query --prompt="Session> ")
+        fzf --print-query --prompt="Session> ")
 
     exit_code=$?
     if [ $exit_code -eq 130 ]; then
@@ -451,17 +451,17 @@ function :t {
 ## Detach Session
 
 :d() {
-if [[ -n "$TMUX" ]]; then
-    tmux detach
-fi
+    if [[ -n "$TMUX" ]]; then
+        tmux detach
+    fi
 }
 
 ## Rename Session
 
 :r() {
-if [[ -n "$TMUX" ]]; then
-   tmux rename-session $1
-fi
+    if [[ -n "$TMUX" ]]; then
+        tmux rename-session $1
+    fi
 }
 
 # }}}
@@ -519,11 +519,11 @@ _nvim-server-stop() {
 
     [[ -S "$server" ]] || {
         echo "Server not found: $server"
-        return 1
+            return 1
     }
 
-    nvim --server "$server" \
-        --remote-send '<C-\><C-N>:qa<CR>'
+nvim --server "$server" \
+    --remote-send '<C-\><C-N>:qa<CR>'
 }
 
 # nvim 鯖起動
@@ -544,6 +544,11 @@ v() {
 }
 
 te() {
+    nvim --remote-ui --server "$NVIM_TES_SERVER"
+}
+
+memo() {
+    nvim --server "$NVIM_TES_SERVER" --remote ~/zetnote/SCRATCH.md
     nvim --remote-ui --server "$NVIM_TES_SERVER"
 }
 
