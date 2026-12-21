@@ -39,6 +39,7 @@ local cmd_aliases = {
     meta   = 'Meta',
     memo   = 'Memo',
     ask    = 'Ask',
+    send   = 'Send',
     add    = '!chezmoi add %',
     ya     = '%y',
     grep   = 'Telescope live_grep<CR>',
