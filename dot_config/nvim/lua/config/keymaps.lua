@@ -252,15 +252,24 @@ vim.keymap.set("o", "j", "n")
 vim.keymap.set({"o", "x"}, "ia", "i(")
 vim.keymap.set({"o", "x"}, "aa", "a(")
 
--- <cat> del placeholder
-vim.keymap.set("n", "cat", function()
-    local pos = vim.fn.search("<cat>", "W")
+-- select placeholder <cat>
+vim.keymap.set("n", "<Leader>i", function()
+    -- 現在地を記録
+    local pos_bk = vim.api.nvim_win_get_cursor(0)
+    -- Jumplist に記録し 5文字戻る (行をまたいでは戻らない)
+    vim.cmd([[
+        normal m'
+        normal 4h
+    ]])
+
+    local pos = vim.fn.search("<cat>", "cw")
     if pos == 0 then
+        vim.api.nvim_win_set_cursor(0, pos_bk)
         return
     end
 
-    vim.cmd("normal! ca<")
-end, { desc = "Change next <cat>" })
+    vim.cmd("normal! v4l")
+end, { desc = "Select placeholder" })
 
 
 -- cmd mode

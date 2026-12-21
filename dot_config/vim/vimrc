@@ -127,3 +127,28 @@ omap t <
 
 " }}}
 
+
+function! s:SelectCat()
+	" Jumplist に記録
+	" カーソル位置記録，5文字戻る
+	let l:save_cursor = getcurpos()
+	normal! m'
+	normal! 4h
+	" '<cat>' を検索 (c: カーソル位置含む, n:ジャンプしない）
+	let l:pos = searchpos('<cat>', 'cnw')
+	if l:pos[0] == 0
+		call setpos('.', l:save_cursor)
+		return
+	endif
+
+	let l:line = l:pos[0]
+	let l:col = l:pos[1]
+
+	" カーソルをマッチの先頭に移動
+	call cursor(l:line, l:col)
+	" ビジュアルモードに入り、5文字分（<cat>の長さ）を選択
+	normal! v4l
+endfunction
+
+nnoremap <silent> <Space>i :<C-u>call <SID>SelectCat()<CR>
+
