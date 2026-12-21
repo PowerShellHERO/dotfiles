@@ -47,6 +47,10 @@ vim.fn.mkdir(post, "p")
 
 -- buffer のコメント接頭辞を取得
 local function get_comment_prefix(buf)
+    if vim.bo[buf].filetype == "markdown" then
+        return ""
+    end
+
     local cs = vim.bo[buf].commentstring
 
     if cs == "" or not cs:find("%%s") then
