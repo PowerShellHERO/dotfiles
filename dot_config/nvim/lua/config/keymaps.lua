@@ -138,15 +138,15 @@ local function move_to(chars)
 end
 
 vim.keymap.set('o', '.', function()
-    move_to('.。')
+    move_to('.。?？!！')
 end, { desc = 'move to ./。' })
 
 vim.keymap.set('o', ',', function()
-    move_to(',.，、。')
+    move_to(',.，、。?？!！')
 end, { desc = 'move to ,/./，/。/、' })
 
 vim.keymap.set('n', 'f.', function()
-    move_to('.。')
+    move_to('.。?？!！')
 end)
 
 vim.keymap.set('n', 'f,', function()
