@@ -48,6 +48,7 @@ local cmd_aliases = {
     remove = 'Remove',
     google = 'Google',
     q      = 'Q',
+    QW     = 'q!',
     perd   = ':%d',
 }
 
