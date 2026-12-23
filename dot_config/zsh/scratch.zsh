@@ -552,3 +552,19 @@ memo() {
     nvim --remote-ui --server "$NVIM_TES_SERVER"
 }
 
+liner() {
+    local selected
+    local snippet_file="$HOME/project/Snippet/sh/liner/1Liner.txt"
+
+    [[ -f "$snippet_file" ]] || { echo "Error: $snippet_file not found." >&2; return 1; }
+
+    # fzf で選択 (describe部も検索可能)
+    # 最初の ']' 以降を取得し tirm
+    selected=$(fzf < "$snippet_file" | sed 's/^[^]]*\][[:space:]]*//')
+
+    # buffer に print (-z)
+    if [[ -n "$selected" ]]; then
+        print -z "$selected"
+    fi
+}
+
