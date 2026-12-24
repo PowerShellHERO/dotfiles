@@ -21,6 +21,10 @@ _G.set_search_alias(search_aliases)
 
 --]]
 
+-- 今となってはこれ余計だったかも。
+-- grep<Space> の時に space を送信せずに Telescope を
+-- 起動するのが目的だったけど。
+-- マジでそれだけだし，他の操作じゃましてる。
 local function _abbrtrigger()
     -- Enter か Space が引き金
     -- Enter (13) なら Enter を返す
