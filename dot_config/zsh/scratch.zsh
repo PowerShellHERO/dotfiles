@@ -522,8 +522,8 @@ _nvim-server-stop() {
             return 1
     }
 
-nvim --server "$server" \
-    --remote-send '<C-\><C-N>:qa<CR>'
+    nvim --server "$server" \
+        --remote-send '<C-\><C-N>:qa<CR>'
 }
 
 # nvim 鯖起動
