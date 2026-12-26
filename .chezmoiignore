@@ -1,6 +1,9 @@
-{{- if eq .chezmoi.osRelease.id "nixos" }}
+{{ if eq .chezmoi.os "linux" }}
+{{ if eq .chezmoi.osRelease.id "nixos" }}
 00_*
-{{- end }}
+dot_config/git/config
+{{ end }}
+{{ end }}
 
 README.md
 install.sh
