@@ -1,21 +1,28 @@
 
 # WSL : for Windows Subsystem for Linux
 
-# WSL のみ
-[[ -z "$WSL_DISTRO_NAME" ]] && return 1
+# '^a' copy-line() - 入力中の文字列をコピー
+# [TODO]
+# wayland, wsl のみ wl-copy を install
+# xfce は wl-copy を使えないよう……
 
-alias start=explorer.exe
+copy-line() {
+    if (( $+commands[wl-copy] )); then
+        print -rn -- "$BUFFER" | wl-copy && BUFFER=''
+    elif (( $+commands[xclip] )) && [[ -n "$DISPLAY" ]]; then
+        print -rn -- "$BUFFER" | xclip -selection clipboard && BUFFER=''
+    fi
 
-# '^a' copy-line {{{
-
-function copy-line() {
-    echo -n $BUFFER | wl-copy
-    BUFFER=''
     zle reset-prompt
 }
 
 zle -N copy-line
-bindkey '^a' copy-line # 入力中の文字列をコピー
+bindkey '^a' copy-line
+
+# WSL のみ
+[[ -z "$WSL_DISTRO_NAME" ]] && return 1
+
+alias start=explorer.exe
 
 # }}}
 
