@@ -14,7 +14,7 @@
 
 --]]
 
-function pp(v)  -- pretty print table (GLOBAL)
+function pp(v) -- pretty print table (GLOBAL)
     print(vim.inspect(v))
 end
 
@@ -35,21 +35,21 @@ require('user.ai_post')
 -- abbreviations {{{
 
 local cmd_aliases = {
-    s=[[s///g<Left><Left><Left>]],
-    meta   = 'Meta',
-    memo   = 'Memo',
-    ask    = 'Ask',
-    send   = 'Send',
-    add    = '!chezmoi add %',
-    ya     = '%y',
-    grep   = 'Telescope live_grep<CR>',
-    nof    = 'Telescope oldfiles<CR>',
-    cdp    = 'cd %:p:h',
+    s = [[s///g<Left><Left><Left>]],
+    meta = 'Meta',
+    memo = 'Memo',
+    ask = 'Ask',
+    send = 'Send',
+    add = '!chezmoi add %',
+    ya = '%y',
+    grep = 'Telescope live_grep<CR>',
+    nof = 'Telescope oldfiles<CR>',
+    cdp = 'cd %:p:h',
     remove = 'Remove',
     google = 'Google',
-    q      = 'Q',
-    QW     = 'q!',
-    perd   = ':%d',
+    q = 'Q',
+    QW = 'q!',
+    perd = ':%d',
 }
 
 local search_aliases = {
@@ -63,4 +63,3 @@ _G.set_cmd_alias(cmd_aliases)
 _G.set_search_alias(search_aliases)
 
 -- }}}
-
