@@ -2,6 +2,7 @@
 {{ if eq .chezmoi.osRelease.id "nixos" }}
 00_*
 dot_config/git/config
+.config/git/config
 {{ end }}
 {{ end }}
 
