@@ -1,29 +1,32 @@
 --[[
 
-  Linux Ubuntu
-
 require('user.ime2')
 
-:ime<Tab>
 :ImeToggleIminsert で 日本語/英語モードを toggle
 
-os.execute() だと表示変になる。vim.fn.system() を使う。
-ただし，改行記号などが付与されるため，Triming が必要。
+[TODO] なんか ime auto が効かない。
 
 --]]
 
-local zenhan = '~/.local/bin/spzenhan.exe'
-local zenhan_path = vim.fn.expand(zenhan)
-local ime_on  = zenhan_path .. ' 1'
-local ime_off = zenhan_path .. ' 0'
+-- init
+local zenhan_path = vim.fn.expand('~/.local/bin/spzenhan.exe')
 
+local ime_on, ime_off
 
-
-if not vim.uv.fs_stat(zenhan_path) then
+if vim.fn.executable('fcitx5-remote') == 1 then
+    ime_on  = 'fcitx5-remote -o'
+    ime_off = 'fcitx5-remote -c'
+elseif vim.fn.executable(zenhan_path) == 1 then
+    ime_on  = zenhan_path .. ' 1'
+    ime_off = zenhan_path .. ' 0'
+else
     return {}
 end
 
+
+-- logic
 local M = {}
+
 
 -- insert mode: true なら InsertMode に入るとき，前回の状態を復元する
 M.iminsert = true
@@ -36,28 +39,29 @@ M.toggle_iminsert = function()
     print('now ime_auto is: ' .. state)
 end
 
+-- IME を on に
 M.ime_on = function()
-    -- IME を on にする
     local state = vim.fn.system(ime_on)
     -- local state = vim.system({zenhan_path, '1'}, { text = true }):wait().stdout
     return vim.fn.trim(state)
 end
 
+-- IME を off に
 M.ime_off = function()
-    -- IME を off にする
     local state = vim.fn.system(ime_off)
     -- local state = vim.system({zenhan_path, '0'}, { text = true }):wait().stdout
     return vim.fn.trim(state)
 end
 
+-- 抜けるときは常に off
 M.insert_leave = function()
     M.previous_ime_state = M.ime_off()
 end
 
+-- autocmd InsertEnter 用
 M.insert_enter = function()
-    -- autocmd InsertEnter 用
 
-    -- InsertMode に入るとき，iminsert が true なら以前の状態を復元
+    -- Insert に際し，M.iminsert が true なら状態復元
     if M.iminsert and (M.previous_ime_state == '1') then
         M.ime_on()
     else
@@ -65,6 +69,7 @@ M.insert_enter = function()
     end
 end
 
+-- 
 M.setup = function()
     -- autocmd グループを作成
     local group = vim.api.nvim_create_augroup('IMEControl', { clear = true })
@@ -106,19 +111,19 @@ M.setup = function()
 
     -- keybind
     vim.keymap.set('n', '<c-1>', '<cmd>:ImeToggleIminsert<CR>', { silent = true })
-
-    -- print("IME Control plugin loaded!")
 end
 
 M.setup()
 
+-- vim.notify('debug:', vim.log.levels.DEBUG)
 -- M.ime_on()
--- print(M.previous_ime_state)
+-- vim.notify(M.previous_ime_state, vim.log.levels.DEBUG)
 -- M.insert_leave()
--- print(M.previous_ime_state)
+-- vim.notify(M.previous_ime_state, vim.log.levels.DEBUG)
 -- M.insert_enter()
--- print(M.previous_ime_state)
+-- vim.notify(M.previous_ime_state, vim.log.levels.DEBUG)
 --
 -- Shoul be: 0, 1, 1
 
 return {}
+
