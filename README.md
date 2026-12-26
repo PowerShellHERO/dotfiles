@@ -32,6 +32,14 @@ curl -fsSL https://raw.githubusercontent.com/PowerShellHERO/dotfiles/main/minima
 ```
 
 
+## mozc はまとめてポイ
+
+```sh
+chezmoi add --encrypt ~/.config/mozc/*
+git add -A
+git commit -m '📦: mozc はまとめてポイ'
+```
+
 ## 後でやる
 
 *   chezmoi の ~/.config/chezmoi のコピーが必要
